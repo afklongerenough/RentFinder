@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{layout :: head('All Listings')}"></head>
+<body>
+
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<main class="container my-4">
+
+    <!-- Hero header -->
+    <div class="page-hero rounded-3 p-4 mb-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+        <div>
+            <h1 class="h3 mb-1 fw-bold">Vancouver Rental Listings</h1>
+            <p class="mb-0 text-muted">
+                <i class="bi bi-geo-alt-fill me-1 text-primary"></i>
+                <span th:text="${totalCount}">0</span> listings across
+                <span th:text="${groupedListings.size()}">0</span> neighborhoods
+            </p>
+        </div>
+        <a th:href="@{/listings/new}" class="btn btn-primary px-4 py-2 fw-semibold">
+            <i class="bi bi-plus-circle me-1"></i>Add New Listing
+        </a>
+    </div>
+
+    <!-- Neighborhood jump pills -->
+    <div class="mb-4 d-flex flex-wrap gap-2 align-items-center">
+        <span class="text-muted small fw-semibold me-1">Jump to:</span>
+        <a th:each="hood : ${groupedListings.keySet()}"
+           th:href="'#' + ${#strings.replace(hood, ' ', '-')}"
+           th:text="${hood}"
+           class="badge neighborhood-pill text-decoration-none">
+        </a>
+    </div>
+
+    <!-- Listings grouped by neighborhood -->
+    <div th:each="entry : ${groupedListings}">
+
+        <!-- Section header -->
+        <div class="section-header d-flex align-items-center gap-2 mb-3 mt-4"
+             th:id="${#strings.replace(entry.key, ' ', '-')}">
+            <i class="bi bi-map-fill text-primary"></i>
+            <h2 class="h5 mb-0 fw-bold" th:text="${entry.key}"></h2>
+            <span class="badge bg-primary rounded-pill ms-1"
+                  th:text="${#lists.size(entry.value)}"></span>
+        </div>
+
+        <!-- Cards grid: 2 columns on mobile, 2 on md, 3 on xl -->
+        <div class="row row-cols-2 row-cols-md-2 row-cols-xl-3 g-3 mb-4">
+            <div class="col" th:each="listing : ${entry.value}">
+                <div class="card listing-card h-100"
+                     th:id="'listing-' + ${listing.id}">
+
+                    <!-- Card header: price + floor badge -->
+                    <div class="card-header-custom d-flex justify-content-between align-items-center px-3 py-2">
+                        <span class="price-badge">
+                            $<span th:text="${listing.priceMonthly}"></span>/mo
+                        </span>
+                        <span class="floor-badge badge" th:text="${listing.floor}"></span>
+                    </div>
+
+                    <div class="card-body px-3 py-3">
+
+                        <!-- Title (always visible) -->
+                        <h5 class="card-title mb-1">
+                            <a th:href="@{/listings/{id}(id=${listing.id})}"
+                               th:text="${listing.title}"
+                               class="listing-title-link text-decoration-none"></a>
+                        </h5>
+
+                        <!-- Address (always visible) -->
+                        <p class="text-muted small mb-2">
+                            <i class="bi bi-geo-alt me-1"></i>
+                            <span th:text="${listing.address}"></span>
+                        </p>
+
+                        <!-- Mobile expand toggle (hidden on md+) -->
+                        <button class="mobile-expand-btn d-md-none" type="button"
+                                aria-label="Toggle details">
+                            <span class="expand-label">Show details</span>
+                            <i class="bi bi-chevron-down expand-icon"></i>
+                        </button>
+
+                        <!-- Details: hidden on mobile until expanded -->
+                        <div class="card-details">
+
+                            <!-- Bed / Bath / SqFt row -->
+                            <div class="d-flex flex-wrap gap-2 mb-2">
+                                <span th:if="${listing.bedrooms != null}" class="spec-chip">
+                                    <strong th:text="${listing.bedrooms}"></strong> bed
+                                </span>
+                                <span th:if="${listing.bathrooms != null}" class="spec-chip">
+                                    <strong th:text="${listing.bathrooms}"></strong> bath
+                                </span>
+                                <span th:if="${listing.squareFeet != null}" class="spec-chip">
+                                    <strong th:text="${listing.squareFeet}"></strong> sq ft
+                                </span>
+                            </div>
+
+                            <!-- Utilities -->
+                            <div class="info-row mb-1">
+                                <i class="bi bi-lightning-charge me-1"></i>
+                                <strong>Utilities:</strong>
+                                <span th:text="${listing.utilitiesDescription}"></span>
+                            </div>
+
+                            <!-- Transit -->
+                            <div class="info-row mb-1">
+                                <i class="bi bi-train-front me-1"></i>
+                                <strong>Transit:</strong>
+                                <span th:text="${listing.nearestTransit}"></span>
+                            </div>
+
+                            <!-- Available -->
+                            <div class="info-row mb-2">
+                                <i class="bi bi-calendar me-1"></i>
+                                <strong>Available:</strong>
+                                <span th:text="${listing.availableDate}"></span>
+                            </div>
+
+                            <!-- Highlights (truncated) -->
+                            <p class="card-text small text-muted fst-italic mb-0"
+                               th:text="${#strings.length(listing.highlights) > 110 ?
+                                          #strings.substring(listing.highlights, 0, 110) + '…' :
+                                          listing.highlights}">
+                            </p>
+
+                        </div><!-- /.card-details -->
+                    </div>
+
+                    <div class="card-footer-custom px-3 py-2">
+                        <!-- External links + Details -->
+                        <div class="d-flex flex-wrap gap-2 mb-2">
+                            <a th:href="${listing.craigslistUrl}"
+                               target="_blank" rel="noopener noreferrer"
+                               class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-box-arrow-up-right me-1"></i><span class="d-none d-sm-inline">Craigslist</span><span class="d-sm-none">CL</span>
+                            </a>
+                            <a th:href="${listing.googleMapsUrl}"
+                               target="_blank" rel="noopener noreferrer"
+                               class="btn btn-outline-success btn-sm">
+                                <i class="bi bi-map me-1"></i><span class="d-none d-sm-inline">Maps</span>
+                            </a>
+                            <a th:href="@{/listings/{id}(id=${listing.id})}"
+                               class="btn btn-primary btn-sm ms-auto">
+                                <span class="d-none d-sm-inline">Details </span><i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <!-- REACHOUT checkbox -->
+                        <div class="form-check reachout-row">
+                            <input class="form-check-input reachout-check" type="checkbox"
+                                   th:id="'reachout-' + ${listing.id}"
+                                   th:data-listing-id="${listing.id}"/>
+                            <label class="form-check-label small fw-semibold reachout-label"
+                                   th:for="'reachout-' + ${listing.id}">
+                                <i class="bi bi-check2-circle me-1"></i><span class="d-none d-sm-inline">Reached Out</span><span class="d-sm-none">Reached</span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to top -->
+    <div class="text-center mt-4 mb-2">
+        <a href="#mainNav" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-up me-1"></i>Back to top
+        </a>
+    </div>
+
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+<div th:replace="~{layout :: scripts}"></div>
+</body>
+</html>

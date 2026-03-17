@@ -1,0 +1,625 @@
+/* =============================================
+   RentFinder — Minimal Editorial Theme
+   Light + Dark Mode | DM Sans + Instrument Serif
+   ============================================= */
+
+/* ---- Bootstrap Variable Overrides (Light) ---- */
+:root {
+    --bs-primary:           #c85a2a;
+    --bs-primary-rgb:       200, 90, 42;
+    --bs-link-color:        #c85a2a;
+    --bs-link-hover-color:  #a34520;
+    --bs-link-color-rgb:    200, 90, 42;
+
+    --bs-body-bg:           #faf9f7;
+    --bs-body-color:        #1c1917;
+    --bs-body-font-family:  'DM Sans', system-ui, sans-serif;
+    --bs-body-font-size:    0.9375rem;
+    --bs-border-color:      #e8e3dc;
+    --bs-border-radius:     0.5rem;
+
+    --bs-success:           #2d6a4f;
+    --bs-success-rgb:       45, 106, 79;
+    --bs-secondary:         #78716c;
+    --bs-secondary-rgb:     120, 113, 108;
+
+    /* Custom tokens — light */
+    --rf-accent:            #c85a2a;
+    --rf-accent-light:      #fdf0eb;
+    --rf-border:            #e8e3dc;
+    --rf-text-muted:        #78716c;
+    --rf-surface:           #ffffff;
+    --rf-surface-2:         #faf8f6;
+    --rf-icon-neutral:      #b8afa8;
+    --rf-nav-bg:            #ffffff;
+    --rf-card-hover-shadow: rgba(200, 90, 42, 0.08);
+    --rf-nav-height:        60px;
+    --rf-radius:            8px;
+}
+
+/* ============================================
+   DARK MODE — Bootstrap data-bs-theme="dark"
+   + custom token overrides
+   ============================================ */
+[data-bs-theme="dark"] {
+    /* Bootstrap vars */
+    --bs-body-bg:           #161311;
+    --bs-body-color:        #e4dfd9;
+    --bs-border-color:      #2d2723;
+    --bs-secondary:         #9c9189;
+    --bs-secondary-rgb:     156, 145, 137;
+
+    /* Custom tokens — dark */
+    --rf-accent:            #d4713a;
+    --rf-accent-light:      #271a10;
+    --rf-border:            #2d2723;
+    --rf-text-muted:        #9c9189;
+    --rf-surface:           #1e1b17;
+    --rf-surface-2:         #1a1713;
+    --rf-icon-neutral:      #5c534c;
+    --rf-nav-bg:            #0f0d0b;
+    --rf-card-hover-shadow: rgba(212, 113, 58, 0.12);
+}
+
+/* ---- Base ---- */
+body {
+    background-color: var(--bs-body-bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Scroll offset for sticky nav ---- */
+[id] { scroll-margin-top: calc(var(--rf-nav-height) + 16px); }
+
+/* =============================================
+   NAVBAR
+   ============================================= */
+#mainNav {
+    background: var(--rf-nav-bg);
+    border-bottom: 1px solid var(--rf-border);
+    box-shadow: none;
+    min-height: var(--rf-nav-height);
+}
+
+.brand-name {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 1.35rem;
+    color: var(--rf-accent);
+    letter-spacing: -0.3px;
+}
+.brand-name sup {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.55rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--rf-text-muted);
+    vertical-align: super;
+    margin-left: 2px;
+}
+
+#mainNav .nav-link {
+    color: var(--rf-text-muted);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: color 0.15s;
+}
+#mainNav .nav-link:hover { color: var(--rf-accent); }
+
+/* Add Listing button */
+.btn-add-listing {
+    background: transparent;
+    border: 1.5px solid var(--rf-accent);
+    color: var(--rf-accent);
+    font-size: 0.825rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    border-radius: var(--rf-radius);
+    padding: 0.4rem 1rem;
+    transition: background 0.18s, color 0.18s;
+}
+.btn-add-listing:hover {
+    background: var(--rf-accent);
+    color: #fff;
+}
+
+/* Dark mode toggle button */
+.btn-theme-toggle {
+    background: none;
+    border: 1px solid var(--rf-border);
+    color: var(--rf-text-muted);
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+    padding: 0;
+    flex-shrink: 0;
+}
+.btn-theme-toggle:hover {
+    border-color: var(--rf-accent);
+    color: var(--rf-accent);
+    background: var(--rf-accent-light);
+}
+/* Show sun in dark mode, moon in light mode */
+.theme-icon-light { display: none; }
+.theme-icon-dark  { display: inline; }
+[data-bs-theme="dark"] .theme-icon-light { display: inline; }
+[data-bs-theme="dark"] .theme-icon-dark  { display: none; }
+
+/* =============================================
+   PAGE HERO
+   ============================================= */
+.page-hero {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rf-border);
+    border-radius: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.25rem !important;
+    margin-bottom: 1.5rem !important;
+}
+.page-hero h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 1.85rem;
+    letter-spacing: -0.5px;
+    color: var(--bs-body-color);
+}
+
+/* =============================================
+   NEIGHBORHOOD JUMP PILLS
+   ============================================= */
+.neighborhood-pill {
+    background: transparent;
+    border: 1px solid var(--rf-border);
+    color: var(--rf-text-muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    padding: 0.3em 0.8em;
+    border-radius: 999px;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.neighborhood-pill:hover {
+    border-color: var(--rf-accent);
+    color: var(--rf-accent);
+    background: var(--rf-accent-light);
+}
+
+/* =============================================
+   SECTION HEADERS
+   ============================================= */
+.section-header {
+    border-bottom: 1px solid var(--rf-border);
+    padding-bottom: 0.6rem;
+}
+.section-header h2 {
+    font-size: 0.85rem !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--rf-text-muted);
+}
+.section-header .bi  { color: var(--rf-accent) !important; font-size: 0.8rem; }
+.section-header .badge {
+    background-color: var(--rf-surface-2) !important;
+    color: var(--rf-text-muted) !important;
+    border: 1px solid var(--rf-border) !important;
+}
+
+/* =============================================
+   LISTING CARDS
+   ============================================= */
+.listing-card {
+    border: 1px solid var(--rf-border) !important;
+    border-radius: var(--rf-radius) !important;
+    background: var(--rf-surface);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: none !important;
+    overflow: hidden;
+}
+.listing-card:hover {
+    border-color: var(--rf-accent) !important;
+    box-shadow: 0 4px 24px var(--rf-card-hover-shadow) !important;
+}
+
+/* Card header strip */
+.card-header-custom {
+    background: var(--rf-surface-2);
+    border-bottom: 1px solid var(--rf-border);
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.price-badge {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 1.3rem;
+    color: var(--rf-accent);
+    letter-spacing: -0.3px;
+    font-weight: 400;
+}
+.floor-badge {
+    background: transparent !important;
+    border: 1px solid var(--rf-border) !important;
+    color: var(--rf-text-muted) !important;
+    font-size: 0.65rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 0.25em 0.6em;
+    border-radius: 4px;
+}
+
+/* Card body text */
+.listing-title-link {
+    color: var(--bs-body-color);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.listing-title-link:hover { color: var(--rf-accent); }
+
+/* Neutralise all Bootstrap icon colors inside cards */
+.card-body .bi[class*="text-"] { color: var(--rf-icon-neutral) !important; }
+
+.spec-chip {
+    font-size: 0.8rem;
+    color: var(--rf-text-muted);
+    background: var(--rf-surface-2);
+    border: 1px solid var(--rf-border);
+    border-radius: 4px;
+    padding: 0.18em 0.6em;
+    font-weight: 500;
+}
+
+.info-row {
+    font-size: 0.875rem;
+    color: var(--bs-body-color);
+    opacity: 0.85;
+    line-height: 1.5;
+}
+
+/* Card footer */
+.card-footer-custom {
+    background: var(--rf-surface-2);
+    border-top: 1px solid var(--rf-border);
+    padding: 0.65rem 1rem;
+}
+.card-footer-custom .btn-sm {
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 5px;
+    padding: 0.3rem 0.7rem;
+}
+.card-footer-custom .btn-outline-secondary {
+    border-color: var(--rf-border);
+    color: var(--rf-text-muted);
+    background: transparent;
+}
+.card-footer-custom .btn-outline-secondary:hover {
+    border-color: var(--rf-text-muted);
+    background: var(--rf-surface-2);
+    color: var(--bs-body-color);
+}
+.card-footer-custom .btn-outline-success {
+    border-color: var(--rf-border);
+    color: var(--rf-text-muted);
+    background: transparent;
+}
+.card-footer-custom .btn-outline-success:hover {
+    border-color: var(--bs-success);
+    background: var(--rf-accent-light);
+    color: var(--bs-success);
+}
+.card-footer-custom .btn-primary {
+    background: var(--rf-accent);
+    border-color: var(--rf-accent);
+    color: #fff;
+    font-size: 0.8rem;
+}
+.card-footer-custom .btn-primary:hover {
+    background: #a34520;
+    border-color: #a34520;
+}
+
+/* =============================================
+   REACHOUT CHECKBOX
+   ============================================= */
+.reachout-row { margin: 0; }
+.reachout-check {
+    cursor: pointer;
+    border-color: var(--rf-border);
+    background-color: var(--rf-surface);
+}
+.reachout-check:checked {
+    background-color: var(--rf-accent);
+    border-color: var(--rf-accent);
+}
+.reachout-label {
+    cursor: pointer;
+    color: var(--rf-text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}
+.reachout-check:checked + .reachout-label {
+    color: var(--rf-accent);
+    font-weight: 600;
+}
+
+/* =============================================
+   DETAIL PAGE
+   ============================================= */
+.detail-card {
+    border: 1px solid var(--rf-border) !important;
+    border-radius: var(--rf-radius) !important;
+    box-shadow: none !important;
+    background: var(--rf-surface);
+    overflow: hidden;
+}
+.detail-card-header {
+    background: var(--rf-surface-2);
+    border-bottom: 1px solid var(--rf-border);
+    padding: 1.5rem 1.75rem;
+}
+.detail-card-header h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    font-size: 1.6rem;
+    letter-spacing: -0.4px;
+    color: var(--bs-body-color) !important;
+}
+.display-price {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 2.1rem;
+    font-weight: 400;
+    color: var(--rf-accent);
+    letter-spacing: -1px;
+    line-height: 1;
+}
+.detail-card-header .badge.bg-light {
+    background: var(--rf-surface-2) !important;
+    color: var(--rf-text-muted) !important;
+    border: 1px solid var(--rf-border) !important;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+.detail-card-header .badge.bg-white {
+    background: var(--rf-surface) !important;
+    border: 1px solid var(--rf-border) !important;
+    color: var(--rf-text-muted) !important;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Detail definition list */
+.detail-dl dt .bi { color: var(--rf-icon-neutral) !important; font-size: 0.9rem; }
+.detail-dl dt {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--rf-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding-top: 0.65rem;
+}
+.detail-dl dd {
+    font-size: 0.975rem;
+    color: var(--bs-body-color);
+    padding-top: 0.65rem;
+    border-bottom: 1px solid var(--rf-border);
+    padding-bottom: 0.4rem;
+}
+.detail-dl dt:last-of-type, .detail-dl dd:last-of-type { border-bottom: none; }
+
+/* Detail card footer */
+.detail-card .card-footer.bg-transparent {
+    background: var(--rf-surface-2) !important;
+    border-top: 1px solid var(--rf-border);
+}
+.detail-card .btn-outline-secondary,
+.detail-card .btn-outline-success {
+    border-color: var(--rf-border);
+    color: var(--rf-text-muted);
+    font-size: 0.875rem;
+    background: transparent;
+}
+.detail-card .btn-outline-secondary:hover {
+    border-color: var(--rf-text-muted);
+    background: var(--rf-surface-2);
+    color: var(--bs-body-color);
+}
+.detail-card .btn-outline-success:hover {
+    border-color: var(--bs-success);
+    background: var(--rf-accent-light);
+    color: var(--bs-success);
+}
+
+/* =============================================
+   SIDEBAR ACTION CARD
+   ============================================= */
+.col-lg-4 .card {
+    border: 1px solid var(--rf-border) !important;
+    border-radius: var(--rf-radius) !important;
+    box-shadow: none !important;
+    background: var(--rf-surface);
+}
+.col-lg-4 .card-header {
+    background: var(--rf-surface-2);
+    border-bottom: 1px solid var(--rf-border);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--rf-text-muted);
+}
+.col-lg-4 .btn-primary {
+    background: var(--rf-accent);
+    border-color: var(--rf-accent);
+    font-size: 0.875rem;
+}
+.col-lg-4 .btn-primary:hover { background: #a34520; border-color: #a34520; }
+.col-lg-4 .btn-outline-secondary {
+    border-color: var(--rf-border);
+    color: var(--rf-text-muted);
+    font-size: 0.875rem;
+    background: transparent;
+}
+.col-lg-4 .btn-outline-secondary:hover {
+    background: var(--rf-surface-2);
+    color: var(--bs-body-color);
+}
+.col-lg-4 .btn-danger { font-size: 0.875rem; }
+
+/* =============================================
+   FORM
+   ============================================= */
+.card-header.fw-bold {
+    background: var(--rf-surface-2) !important;
+    border-bottom: 1px solid var(--rf-border);
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400 !important;
+    font-size: 1.3rem !important;
+    letter-spacing: -0.3px;
+    color: var(--bs-body-color);
+}
+.form-control, .form-select {
+    background-color: var(--rf-surface);
+    border-color: var(--rf-border);
+    color: var(--bs-body-color);
+    font-size: 0.9375rem;
+}
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select {
+    background-color: var(--rf-surface);
+    border-color: var(--rf-border);
+    color: var(--bs-body-color);
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--rf-accent);
+    box-shadow: 0 0 0 3px rgba(200, 90, 42, 0.15);
+    background-color: var(--rf-surface);
+    color: var(--bs-body-color);
+}
+.form-label { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.2px; }
+.form-text  { font-size: 0.75rem; color: var(--rf-text-muted); }
+.input-group-text {
+    background: var(--rf-surface-2);
+    border-color: var(--rf-border);
+    color: var(--rf-text-muted);
+    font-size: 0.9375rem;
+}
+.card.border-0.shadow-sm {
+    border: 1px solid var(--rf-border) !important;
+    box-shadow: none !important;
+    border-radius: var(--rf-radius) !important;
+    background: var(--rf-surface);
+}
+.btn-primary.px-4 {
+    background: var(--rf-accent);
+    border-color: var(--rf-accent);
+    font-size: 0.9375rem;
+}
+.btn-primary.px-4:hover { background: #a34520; border-color: #a34520; }
+
+/* =============================================
+   BREADCRUMB
+   ============================================= */
+.breadcrumb { font-size: 0.85rem; }
+.breadcrumb-item a { color: var(--rf-text-muted); }
+.breadcrumb-item a:hover { color: var(--rf-accent); }
+.breadcrumb-item + .breadcrumb-item::before { color: var(--rf-border); }
+[data-bs-theme="dark"] .breadcrumb-item.active { color: var(--bs-body-color); }
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.footer-bar {
+    background: #0f0d0b;
+    border-top: 1px solid #1e1b17;
+    color: #78716c;
+}
+.footer-bar .brand-name { color: var(--rf-accent); }
+[data-bs-theme="dark"] .footer-bar { background: #0a0907; border-top-color: #1a1713; }
+
+/* =============================================
+   BACK TO TOP
+   ============================================= */
+a.btn-outline-secondary.btn-sm[href="#mainNav"] {
+    border-color: var(--rf-border);
+    color: var(--rf-text-muted);
+    font-size: 0.8rem;
+    background: transparent;
+}
+a.btn-outline-secondary.btn-sm[href="#mainNav"]:hover {
+    background: var(--rf-surface-2);
+    color: var(--bs-body-color);
+}
+
+/* =============================================
+   MOBILE EXPAND / COLLAPSE
+   ============================================= */
+.mobile-expand-btn {
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+    background: none;
+    border: none;
+    padding: 0.3rem 0;
+    margin-bottom: 0.5rem;
+    color: var(--rf-accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+.mobile-expand-btn:hover { opacity: 0.75; }
+.expand-icon {
+    font-size: 0.7rem;
+    transition: transform 0.22s ease;
+}
+.listing-card.details-open .expand-icon { transform: rotate(180deg); }
+
+@media (max-width: 767px) {
+    .mobile-expand-btn { display: flex; }
+
+    .card-details { display: none; }
+    .listing-card.details-open .card-details { display: block; }
+
+    .card-header-custom { padding: 0.6rem 0.75rem; }
+    .card-body.px-3 {
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+        padding-top: 0.65rem !important;
+    }
+    .card-footer-custom { padding: 0.5rem 0.75rem; }
+
+    .price-badge { font-size: 1.05rem; }
+    .listing-title-link { font-size: 0.875rem; }
+    .card-body .text-muted.small { font-size: 0.75rem !important; }
+}
+
+/* =============================================
+   GENERAL MOBILE
+   ============================================= */
+@media (max-width: 576px) {
+    .page-hero h1 { font-size: 1.5rem; }
+    .display-price { font-size: 1.6rem; }
+    .detail-card-header { padding: 1rem 1.25rem; }
+    .card-footer-custom .btn-sm { font-size: 0.72rem; padding: 0.28rem 0.5rem; }
+}
+
+@media (max-width: 380px) {
+    .card-footer-custom .btn-sm.ms-auto { margin-left: 0 !important; }
+}
